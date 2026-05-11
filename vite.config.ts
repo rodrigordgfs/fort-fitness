@@ -9,7 +9,12 @@ import tsconfigPaths from "vite-tsconfig-paths";
 export default defineConfig({
   plugins: [
     tsconfigPaths(),
-    tanstackRouter({ target: "react", autoCodeSplitting: true }),
+    tanstackRouter({
+      target: "react",
+      autoCodeSplitting: true,
+      // Sem isso, o splitter com HMR emite `TSRSplitComponent`, que pode sumir no DCE e quebrar o SSR (ReferenceError).
+      codeSplittingOptions: { addHmr: false },
+    }),
     tanstackStart(),
     nitro(),
     react(),

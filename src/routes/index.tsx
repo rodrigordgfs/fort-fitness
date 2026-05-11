@@ -44,19 +44,6 @@ function LogoWordmark() {
   );
 }
 
-function Logo({ className }: { className?: string }) {
-  return (
-    <img
-      src={logoImg}
-      alt="Fort Fitness Camaquã"
-      className={cn("h-8 w-auto max-w-[200px] object-contain object-left sm:h-9 sm:max-w-[220px]", className)}
-      width={220}
-      height={48}
-      decoding="async"
-    />
-  );
-}
-
 const NAV_LINKS = [
   { href: "#sobre", label: "Sobre" },
   { href: "#estrutura", label: "Estrutura" },
@@ -113,15 +100,15 @@ function Nav() {
             </SheetTrigger>
             <SheetContent
               side="right"
-              className="z-100 flex h-full w-[min(100vw,20rem)] flex-col border-l border-primary/25 bg-background/95 p-0 backdrop-blur-xl sm:max-w-none [&>button]:top-5 [&>button]:right-5 [&>button]:h-10 [&>button]:w-10 [&>button]:rounded-md [&>button]:border [&>button]:border-border [&>button]:bg-card/80 [&>button]:text-muted-foreground [&>button]:opacity-100 [&>button]:hover:border-primary/50 [&>button]:hover:bg-primary/10 [&>button]:hover:text-primary"
+              className="z-100 flex h-full w-[min(100vw,20rem)] flex-col border-l border-primary/25 bg-background/95 p-0 backdrop-blur-xl sm:max-w-none [&>button]:top-5 [&>button]:right-5 [&>button]:flex [&>button]:h-10 [&>button]:w-10 [&>button]:items-center [&>button]:justify-center [&>button]:rounded-md [&>button]:border [&>button]:border-border [&>button]:bg-card/80 [&>button]:p-0 [&>button]:text-muted-foreground [&>button]:opacity-100 [&>button]:hover:border-primary/50 [&>button]:hover:bg-primary/10 [&>button]:hover:text-primary"
             >
               <SheetTitle className="sr-only">Menu de navegação</SheetTitle>
               <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.08]" aria-hidden />
               <div className="relative flex h-full flex-col pt-6">
-                <div className="border-b border-border/80 px-6 pb-6">
+                <div className="border-b border-border/80 px-6 pb-6 text-center">
                   <SheetClose asChild>
-                    <a href="#" className="inline-flex text-left focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label="Fort Fitness Camaquã — início">
-                      <Logo />
+                    <a href="#" className="inline-flex justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label="Fort Fitness Camaquã — início">
+                      <LogoWordmark />
                     </a>
                   </SheetClose>
                   <p className="mt-3 text-xs font-medium uppercase tracking-[0.2em] text-muted-foreground">Camaquã · RS</p>
@@ -131,7 +118,7 @@ function Nav() {
                     <SheetClose key={href} asChild>
                       <a
                         href={href}
-                        className="group flex items-center justify-between rounded-lg border border-transparent px-4 py-3.5 font-display text-xl uppercase tracking-wide text-foreground transition hover:border-primary/35 hover:bg-primary/5 hover:text-primary"
+                        className="group flex items-center justify-center gap-2 rounded-lg border border-transparent px-4 py-3.5 font-display text-xl uppercase tracking-wide text-foreground transition hover:border-primary/35 hover:bg-primary/5 hover:text-primary"
                       >
                         {label}
                         <ArrowRight className="h-4 w-4 -translate-x-1 text-primary opacity-0 transition group-hover:translate-x-0 group-hover:opacity-100" />
@@ -178,9 +165,9 @@ function Hero() {
         />
       </div>
 
-      <div className="relative mx-auto w-full max-w-7xl px-6 py-20">
-        <div className="max-w-3xl animate-slide-up">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary">
+      <div className="relative mx-auto w-full max-w-7xl px-6 py-20 text-center md:text-left">
+        <div className="mx-auto max-w-3xl animate-slide-up md:mx-0">
+          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary max-md:mx-auto">
             <span className="h-2 w-2 animate-pulse rounded-full bg-primary" aria-hidden />
             Fort Fitness · Camaquã - RS
           </div>
@@ -194,7 +181,7 @@ function Hero() {
             Vem evoluir com a gente. Treinos pensados pra você superar limites, todos os dias.
           </p>
 
-          <div className="mt-10 flex flex-wrap gap-4">
+          <div className="mt-10 flex flex-wrap justify-center gap-4 md:justify-start">
             <a
               href="#localizacao"
               className="group inline-flex items-center gap-2 rounded-sm bg-primary px-7 py-4 font-bold uppercase tracking-wider text-primary-foreground shadow-(--shadow-glow) transition duration-200 animate-pulse-glow hover:opacity-90 active:scale-[0.98]"
@@ -209,7 +196,7 @@ function Hero() {
             </a>
           </div>
 
-          <div className="mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-border pt-8">
+          <div className="mx-auto mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-border pt-8 max-md:justify-items-center md:mx-0 md:justify-items-stretch">
             <Reveal delayMs={0}>
               <Stat value="1500+" label="Alunos" />
             </Reveal>
@@ -228,7 +215,7 @@ function Hero() {
 
 function Stat({ value, label }: { value: string; label: string }) {
   return (
-    <div role="group" aria-label={`${label}: ${value}`}>
+    <div role="group" aria-label={`${label}: ${value}`} className="text-center md:text-left">
       <div className="font-display text-3xl text-primary" aria-hidden>
         {value}
       </div>
@@ -248,16 +235,16 @@ function Sobre() {
   return (
     <section id="sobre" className="relative border-t section-divider-glow py-24 section-bg-tint">
       <div className="mx-auto max-w-7xl px-6">
-        <Reveal className="mb-16 max-w-2xl">
+        <Reveal className="mx-auto mb-16 max-w-2xl text-center md:mx-0 md:text-left">
           <span className="text-xs font-bold uppercase tracking-[0.3em] text-primary">// Sobre nós</span>
           <h2 className="mt-4 font-display text-4xl sm:text-5xl">Mais que uma academia.<br/>Uma transformação.</h2>
         </Reveal>
         <div className="grid gap-6 md:grid-cols-3">
           {items.map(({ icon: Icon, title, desc }, i) => (
             <Reveal key={title} delayMs={i * 90}>
-            <div className="group relative overflow-hidden rounded-md border border-border bg-card p-8 transition hover:border-primary">
+            <div className="group relative overflow-hidden rounded-md border border-border bg-card p-8 text-center transition hover:border-primary md:text-left">
               <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-primary/0 blur-3xl transition group-hover:bg-primary/30" />
-              <Icon className="h-10 w-10 text-primary" strokeWidth={1.8} />
+              <Icon className="mx-auto h-10 w-10 text-primary md:mx-0" strokeWidth={1.8} />
               <h3 className="mt-6 font-display text-2xl">{title}</h3>
               <p className="mt-3 text-sm text-muted-foreground">{desc}</p>
             </div>
@@ -275,10 +262,10 @@ function Horarios() {
 
 function EstruturaCard({ icon: Icon, title, desc }: { icon: React.ElementType; title: string; desc: string }) {
   return (
-    <div className="group relative overflow-hidden rounded-md border border-border bg-card p-6 transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-(--shadow-glow)">
+    <div className="group relative overflow-hidden rounded-md border border-border bg-card p-6 text-center transition duration-300 hover:-translate-y-1 hover:border-primary hover:shadow-(--shadow-glow) md:text-left">
       <div className="absolute inset-0 bg-linear-to-br from-primary/0 to-primary/0 transition duration-300 group-hover:from-primary/10 group-hover:to-transparent" />
       <div className="relative">
-        <div className="grid h-12 w-12 place-items-center rounded-sm bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground">
+        <div className="mx-auto grid h-12 w-12 place-items-center rounded-sm bg-primary/10 text-primary transition group-hover:bg-primary group-hover:text-primary-foreground md:mx-0">
           <Icon className="h-6 w-6" strokeWidth={2} />
         </div>
         <h3 className="mt-5 font-display text-xl">{title}</h3>
@@ -303,7 +290,7 @@ function Estrutura() {
     <section id="estrutura" className="relative border-t section-divider-glow py-24 section-bg-elevated">
       <div className="absolute inset-0 bg-grid opacity-20" />
       <div className="relative mx-auto max-w-7xl px-6">
-        <Reveal className="mb-16 max-w-2xl">
+        <Reveal className="mx-auto mb-16 max-w-2xl text-center md:mx-0 md:text-left">
           <span className="text-xs font-bold uppercase tracking-[0.3em] text-primary">// Estrutura</span>
           <h2 className="mt-4 font-display text-4xl sm:text-5xl">Tudo que você precisa<br/>para <span className="text-primary text-glow">evoluir</span>.</h2>
         </Reveal>
@@ -365,7 +352,7 @@ const HORARIOS_SEMANA: { short: string; jsDay: number; fechado?: boolean; faixas
 
 function HorarioResumoCard({ relogioVerde, rotulo, horarios }: { relogioVerde: boolean; rotulo: string; horarios: string }) {
   return (
-    <div className="flex gap-4 rounded-xl border border-border/70 bg-[oklch(0.11_0_0)] p-4 sm:p-5">
+    <div className="flex flex-col items-center gap-4 rounded-xl border border-border/70 bg-[oklch(0.11_0_0)] p-4 text-center sm:flex-row sm:items-start sm:p-5 sm:text-left">
       <div className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-muted/40">
         <Clock className={`h-5 w-5 ${relogioVerde ? "text-primary" : "text-foreground"}`} strokeWidth={2} />
       </div>
@@ -399,7 +386,7 @@ function HorarioLinhaSemana({
 
   return (
     <div
-      className={`flex flex-wrap items-center gap-3 rounded-md border px-3 py-3 sm:gap-4 sm:px-4 sm:py-3.5 ${
+      className={`flex flex-col items-center gap-3 rounded-md border px-3 py-3 text-center sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 sm:px-4 sm:py-3.5 sm:text-left ${
         hojeForaDoHorario
           ? "border-amber-400 bg-card shadow-[0_0_0_1px_rgb(250_204_21/0.9)]"
           : hojeEmFuncionamento
@@ -407,7 +394,7 @@ function HorarioLinhaSemana({
             : "border-border bg-card"
       }`}
     >
-      <div className="flex w-14 shrink-0 flex-col gap-1 sm:w-16">
+      <div className="flex w-14 shrink-0 flex-col items-center gap-1 sm:w-16 sm:items-start">
         <span
           className={`font-display text-sm font-bold tracking-wide sm:text-base ${
             fechado && !hoje
@@ -433,7 +420,7 @@ function HorarioLinhaSemana({
           </span>
         ) : null}
       </div>
-      <div className="flex min-w-0 flex-1 flex-wrap items-center gap-2 sm:gap-2.5">
+      <div className="flex min-w-0 w-full flex-1 flex-wrap items-center justify-center gap-2 sm:w-auto sm:justify-start sm:gap-2.5">
         {fechado ? (
           <span className="rounded-lg bg-muted/35 px-3 py-1.5 text-sm text-muted-foreground">Fechado</span>
         ) : (
@@ -454,7 +441,7 @@ function HorarioLinhaSemana({
         )}
       </div>
       <span
-        className={`ml-auto h-2 w-2 shrink-0 rounded-full ${
+        className={`h-2 w-2 shrink-0 rounded-full sm:ml-auto ${
           fechado
             ? "bg-muted-foreground/50"
             : hojeForaDoHorario
@@ -481,21 +468,21 @@ function HorariosImpl() {
 
   return (
     <section id="horarios" className="relative overflow-hidden border-t section-divider-glow py-24 section-bg-deep">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:gap-16 lg:items-start">
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 text-center lg:grid-cols-2 lg:gap-16 lg:items-start lg:text-left">
         <Reveal>
-          <div>
-            <div className="flex items-center gap-3">
+          <div className="mx-auto max-w-xl lg:mx-0">
+            <div className="flex items-center justify-center gap-3 lg:justify-start">
               <span className="h-px w-10 shrink-0 bg-primary sm:w-12" aria-hidden />
               <span className="text-xs font-bold uppercase tracking-[0.35em] text-primary">Funcionamento</span>
             </div>
             <h2 className="mt-6 font-display text-4xl leading-[0.95] sm:text-5xl lg:text-6xl">
               Nossos <span className="text-primary text-glow">horários</span>
             </h2>
-            <p className="mt-6 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg">
+            <p className="mx-auto mt-6 max-w-md text-base leading-relaxed text-muted-foreground sm:text-lg lg:mx-0">
               Pensamos nos seus horários. De segunda a sexta, abrimos cedo e fechamos tarde para que você consiga encaixar o treino na sua rotina, seja
               antes ou depois do trabalho.
             </p>
-            <div className="mt-10 flex flex-col gap-4">
+            <div className="mx-auto mt-10 flex max-w-md flex-col gap-4 lg:mx-0">
               <HorarioResumoCard
                 relogioVerde
                 rotulo="Segunda a sexta"
@@ -505,7 +492,7 @@ function HorariosImpl() {
             </div>
           </div>
         </Reveal>
-        <Reveal className="reveal-from-left" delayMs={80}>
+        <Reveal className="reveal-from-left mx-auto w-full max-w-lg lg:mx-0 lg:max-w-none" delayMs={80}>
           <div className="flex flex-col gap-2.5 sm:gap-3">
             {HORARIOS_SEMANA.map((d, idx) => {
               const isToday = diaCliente !== null && diaCliente === d.jsDay;
@@ -533,9 +520,9 @@ function HorariosImpl() {
 function Localizacao() {
   return (
     <section id="localizacao" className="relative border-t section-divider-glow py-24 section-bg-warm">
-      <div className="mx-auto grid max-w-7xl gap-12 px-6 lg:grid-cols-2 lg:items-center">
-        <Reveal className="order-2 lg:order-1">
-          <div>
+      <div className="mx-auto grid max-w-7xl gap-12 px-6 text-center lg:grid-cols-2 lg:items-center lg:text-left">
+        <Reveal className="order-2 text-center lg:order-1 lg:text-left">
+          <div className="mx-auto max-w-xl lg:mx-0">
             <span className="text-xs font-bold uppercase tracking-[0.3em] text-primary">// Localização</span>
             <h2 className="mt-4 font-display text-4xl sm:text-5xl">Te esperamos<br/>em Camaquã.</h2>
             <div className="mt-10 space-y-6">
@@ -548,7 +535,7 @@ function Localizacao() {
                 Entre em contato e agende sua visita
               </InfoRow>
             </div>
-            <div className="mt-10 flex flex-wrap gap-4">
+            <div className="mt-10 flex flex-wrap justify-center gap-4 lg:justify-start">
               <a
                 href="https://maps.google.com/?q=Nero+Veiga+Pires+379+Camaquã+RS"
                 target="_blank"
@@ -570,7 +557,7 @@ function Localizacao() {
         <div className="relative aspect-4/5 overflow-hidden rounded-md border border-primary/25 bg-zinc-950 shadow-[0_0_48px_oklch(0.82_0.27_142/0.1)] lg:aspect-auto lg:h-[600px]">
           <GymLocationMap className="absolute inset-0 h-full min-h-0" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-background via-background/40 to-transparent" />
-          <div className="pointer-events-none absolute bottom-4 left-4 right-4 rounded-md border border-primary/30 bg-background/90 px-4 py-3 backdrop-blur-sm">
+          <div className="pointer-events-none absolute bottom-4 left-4 right-4 rounded-md border border-primary/30 bg-background/90 px-4 py-3 text-center backdrop-blur-sm sm:text-left">
             <div className="font-display text-sm uppercase tracking-wide text-primary sm:text-base">Bairro Pires · Camaquã</div>
             <p className="mt-1 text-xs text-muted-foreground">Toque no pin no mapa para abrir rotas no Google Maps.</p>
           </div>
@@ -583,11 +570,11 @@ function Localizacao() {
 
 function InfoRow({ icon: Icon, title, children }: { icon: React.ElementType; title: string; children: React.ReactNode }) {
   return (
-    <div className="flex gap-4">
+    <div className="flex flex-col items-center gap-4 sm:flex-row sm:items-start sm:text-left">
       <div className="grid h-12 w-12 shrink-0 place-items-center rounded-sm bg-primary/10 text-primary">
         <Icon className="h-5 w-5" />
       </div>
-      <div>
+      <div className="text-center sm:text-left">
         <div className="text-xs font-bold uppercase tracking-widest text-muted-foreground">{title}</div>
         <div className="mt-1 text-foreground">{children}</div>
       </div>
@@ -619,7 +606,7 @@ function CTA() {
 
 function FooterColumnTitle({ children }: { children: React.ReactNode }) {
   return (
-    <h3 className="font-display text-xs font-bold uppercase tracking-[0.28em] text-primary">{children}</h3>
+    <h3 className="text-center font-display text-xs font-bold uppercase tracking-[0.28em] text-primary sm:text-left">{children}</h3>
   );
 }
 
@@ -627,7 +614,7 @@ function FooterNavLink({ href, children }: { href: string; children: React.React
   return (
     <a
       href={href}
-      className="group flex items-center gap-2 text-sm text-muted-foreground transition hover:text-foreground"
+      className="group flex items-center justify-center gap-2 text-sm text-muted-foreground transition hover:text-foreground sm:justify-start"
     >
       <span className="h-px w-0 bg-primary transition-all group-hover:w-4 group-hover:opacity-100 opacity-0" />
       {children}
@@ -665,17 +652,17 @@ function Footer() {
     <footer className="relative overflow-hidden border-t section-divider-glow bg-linear-to-b from-[oklch(0.14_0.025_142/0.72)] to-[oklch(0.11_0_0)]">
       <div className="pointer-events-none absolute inset-0 bg-grid opacity-[0.07]" />
       <div className="relative mx-auto max-w-7xl px-6 pt-16 pb-8">
-        <div className="grid gap-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-10">
+        <div className="grid gap-12 text-center sm:grid-cols-2 sm:text-left lg:grid-cols-12 lg:gap-10">
           <div className="sm:col-span-2 lg:col-span-4">
-            <a href="#" className="inline-flex focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label="Fort Fitness Camaquã — início">
-              <Logo className="h-10 max-w-[240px] sm:h-11 sm:max-w-[260px]" />
+            <a href="#" className="inline-flex max-sm:w-full max-sm:justify-center focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background" aria-label="Fort Fitness Camaquã — início">
+              <LogoWordmark />
             </a>
-            <p className="mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground">
+            <p className="mx-auto mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground sm:mx-0">
               Academia em Camaquã focada em resultados, saúde e autoestima. Musculação, funcional e equipe pronta para te acompanhar.
             </p>
             <a
               href="#localizacao"
-              className="mt-6 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary transition hover:opacity-90"
+              className="mt-6 inline-flex max-sm:w-full max-sm:justify-center items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary transition hover:opacity-90"
             >
               Matricule-se <ArrowRight className="h-3.5 w-3.5" />
             </a>
@@ -683,7 +670,7 @@ function Footer() {
 
           <div className="lg:col-span-2">
             <FooterColumnTitle>Navegar</FooterColumnTitle>
-            <nav className="mt-5 flex flex-col gap-3" aria-label="Rodapé">
+            <nav className="mt-5 flex flex-col items-center gap-3 sm:items-start" aria-label="Rodapé">
               <FooterNavLink href="#sobre">Sobre nós</FooterNavLink>
               <FooterNavLink href="#estrutura">Estrutura</FooterNavLink>
               <FooterNavLink href="#horarios">Horários</FooterNavLink>
@@ -693,8 +680,8 @@ function Footer() {
 
           <div className="lg:col-span-3">
             <FooterColumnTitle>Contato</FooterColumnTitle>
-            <ul className="mt-5 flex flex-col gap-4 text-sm text-muted-foreground">
-              <li className="flex gap-3">
+            <ul className="mx-auto mt-5 flex max-w-sm flex-col gap-4 text-sm text-muted-foreground sm:mx-0">
+              <li className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <span>
                   Nero Veiga Pires - Viégas, 379
@@ -702,11 +689,11 @@ function Footer() {
                   Bairro Pires · Camaquã, RS
                 </span>
               </li>
-              <li className="flex gap-3">
+              <li className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
                 <Phone className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <span>Ligue ou envie mensagem para agendar sua visita.</span>
               </li>
-              <li className="flex gap-3">
+              <li className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <a href="mailto:contato@fortfitness.com.br" className="transition hover:text-primary">
                   contato@fortfitness.com.br
@@ -717,7 +704,7 @@ function Footer() {
                   href={mapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-sm font-medium text-primary transition hover:underline underline-offset-4"
+                  className="inline-flex items-center justify-center gap-1.5 text-sm font-medium text-primary transition hover:underline underline-offset-4 sm:justify-start"
                 >
                   Ver no mapa <ExternalLink className="h-3.5 w-3.5 opacity-80" />
                 </a>
@@ -727,15 +714,15 @@ function Footer() {
 
           <div className="lg:col-span-3">
             <FooterColumnTitle>Funcionamento</FooterColumnTitle>
-            <div className="mt-5 space-y-4 rounded-md border border-border/80 bg-background/40 p-4">
-              <div className="flex gap-3">
+            <div className="mx-auto mt-5 max-w-sm space-y-4 rounded-md border border-border/80 bg-background/40 p-4 sm:mx-0">
+              <div className="flex flex-col items-center gap-3 sm:flex-row sm:items-start">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-primary" />
                 <div className="text-sm">
                   <div className="font-medium text-foreground">Segunda a sexta</div>
                   <div className="mt-1 text-muted-foreground">6h30 – 13h · 14h – 22h</div>
                 </div>
               </div>
-              <div className="flex gap-3 border-t border-border/60 pt-4">
+              <div className="flex flex-col items-center gap-3 border-t border-border/60 pt-4 sm:flex-row sm:items-start">
                 <Clock className="mt-0.5 h-4 w-4 shrink-0 text-muted-foreground" />
                 <div className="text-sm">
                   <div className="font-medium text-foreground">Sábado</div>
@@ -747,8 +734,8 @@ function Footer() {
           </div>
         </div>
 
-        <div className="mt-14 flex flex-col items-start justify-between gap-8 border-t border-border/70 pt-10 md:flex-row md:items-center">
-          <div className="flex flex-wrap items-center gap-3">
+        <div className="mt-14 flex flex-col items-center justify-between gap-8 border-t border-border/70 pt-10 text-center md:flex-row md:items-center md:text-left">
+          <div className="flex flex-wrap items-center justify-center gap-3 md:justify-start">
             <span className="text-xs font-bold uppercase tracking-widest text-muted-foreground">Redes</span>
             <div className="flex gap-2">
               <FooterSocialButton href="#" label="Instagram da Fort Fitness">
