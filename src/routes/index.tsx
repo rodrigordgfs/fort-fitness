@@ -1,11 +1,14 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createFileRoute } from "@tanstack/react-router";
 import { Dumbbell, Clock, MapPin, Phone, Instagram, Heart, Flame, Trophy, ArrowRight, Activity, Users, ShowerHead, Music2, ClipboardCheck, Wifi, Mail, ExternalLink, Menu } from "lucide-react";
 import heroImg from "@/assets/hero-gym.jpg";
 import logoImg from "@/assets/logo.png";
 import { GymLocationMap } from "@/components/gym-location-map";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { HeroAnimatedStat } from "@/components/hero-animated-stat";
+import { Magnetic } from "@/components/magnetic";
 import { Reveal } from "@/components/reveal";
+import { useAnchorSectionFlash } from "@/hooks/use-anchor-section-flash";
 import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
@@ -82,12 +85,14 @@ function Nav() {
           ))}
         </nav>
         <div className="flex shrink-0 items-center gap-2">
-          <a
-            href="#localizacao"
-            className="hidden items-center gap-2 rounded-sm bg-primary px-4 py-2 text-sm font-bold uppercase tracking-wide text-primary-foreground transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:inline-flex"
-          >
-            Matricule-se
-          </a>
+          <Magnetic strength={0.18} maxPx={10}>
+            <a
+              href="#localizacao"
+              className="hidden items-center gap-2 rounded-sm bg-primary px-4 py-2 text-sm font-bold uppercase tracking-wide text-primary-foreground transition hover:opacity-90 focus:outline-none focus-visible:ring-2 focus-visible:ring-primary focus-visible:ring-offset-2 focus-visible:ring-offset-background sm:inline-flex"
+            >
+              Matricule-se
+            </a>
+          </Magnetic>
           <Sheet>
             <SheetTrigger asChild>
               <button
@@ -147,8 +152,74 @@ function Nav() {
 }
 
 function Hero() {
+  const sectionRef = useRef<HTMLElement>(null);
+  const parallaxRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const layer = parallaxRef.current;
+    const section = sectionRef.current;
+    if (!layer || !section) return;
+
+    const clear = () => {
+      layer.style.removeProperty("transform");
+      layer.style.removeProperty("will-change");
+    };
+
+    if (reduce.matches) {
+      clear();
+      return;
+    }
+
+    layer.style.willChange = "transform";
+    let raf = 0;
+
+    const tick = () => {
+      raf = 0;
+      const rect = section.getBoundingClientRect();
+      const vh = window.innerHeight;
+      if (rect.bottom < -vh * 0.25 || rect.top > vh * 1.25) {
+        clear();
+        return;
+      }
+      const y = window.scrollY;
+      const maxPx = 36;
+      const shift = Math.max(-maxPx, Math.min(maxPx, y * 0.12));
+      layer.style.transform = `translate3d(0, ${shift}px, 0)`;
+    };
+
+    const onScroll = () => {
+      if (raf) return;
+      raf = requestAnimationFrame(tick);
+    };
+
+    const onReduceChange = () => {
+      if (reduce.matches) {
+        window.removeEventListener("scroll", onScroll);
+        cancelAnimationFrame(raf);
+        raf = 0;
+        clear();
+      } else {
+        layer.style.willChange = "transform";
+        window.addEventListener("scroll", onScroll, { passive: true });
+        tick();
+      }
+    };
+
+    window.addEventListener("scroll", onScroll, { passive: true });
+    tick();
+    reduce.addEventListener("change", onReduceChange);
+
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      reduce.removeEventListener("change", onReduceChange);
+      cancelAnimationFrame(raf);
+      clear();
+    };
+  }, []);
+
   return (
-    <section className="relative flex min-h-screen items-center overflow-hidden pt-16">
+    <section ref={sectionRef} className="relative flex min-h-screen items-center overflow-hidden pt-16">
       <div className="absolute inset-0">
         <img
           src={heroImg}
@@ -167,62 +238,58 @@ function Hero() {
 
       <div className="relative mx-auto w-full max-w-7xl px-6 py-20 text-center md:text-left">
         <div className="mx-auto max-w-3xl animate-slide-up md:mx-0">
-          <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary max-md:mx-auto">
-            <span className="h-2 w-2 animate-pulse rounded-full bg-primary" aria-hidden />
-            Fort Fitness · Camaquã - RS
-          </div>
-          <h1 className="font-display text-5xl leading-[0.95] sm:text-7xl lg:text-8xl">
-            Não é só sobre <span className="text-primary text-glow">estética</span>.
-          </h1>
-          <p className="mt-6 max-w-xl font-display text-2xl text-muted-foreground sm:text-3xl">
-            É sobre <span className="text-foreground">autoestima</span> e <span className="text-foreground">saúde</span>.
-          </p>
-          <p className="mt-8 max-w-lg text-base text-muted-foreground sm:text-lg">
-            Vem evoluir com a gente. Treinos pensados pra você superar limites, todos os dias.
-          </p>
+          <div
+            ref={parallaxRef}
+            className="hero-parallax-layer"
+          >
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-primary/40 bg-primary/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-widest text-primary max-md:mx-auto">
+              <span className="h-2 w-2 animate-pulse rounded-full bg-primary" aria-hidden />
+              Fort Fitness · Camaquã - RS
+            </div>
+            <h1 className="font-display text-5xl leading-[0.95] sm:text-7xl lg:text-8xl">
+              Não é só sobre <span className="text-primary text-glow">estética</span>.
+            </h1>
+            <p className="mt-6 max-w-xl font-display text-2xl text-muted-foreground sm:text-3xl">
+              É sobre <span className="text-foreground">autoestima</span> e <span className="text-foreground">saúde</span>.
+            </p>
+            <p className="mt-8 max-w-lg text-base text-muted-foreground sm:text-lg">
+              Vem evoluir com a gente. Treinos pensados pra você superar limites, todos os dias.
+            </p>
 
-          <div className="mt-10 flex flex-wrap justify-center gap-4 md:justify-start">
-            <a
-              href="#localizacao"
-              className="group inline-flex items-center gap-2 rounded-sm bg-primary px-7 py-4 font-bold uppercase tracking-wider text-primary-foreground shadow-(--shadow-glow) transition duration-200 animate-pulse-glow hover:opacity-90 active:scale-[0.98]"
-            >
-              Comece agora <ArrowRight className="h-4 w-4 transition duration-200 group-hover:translate-x-1" />
-            </a>
-            <a
-              href="#horarios"
-              className="inline-flex items-center gap-2 rounded-sm border border-border bg-background/50 px-7 py-4 font-bold uppercase tracking-wider text-foreground backdrop-blur transition duration-200 hover:border-primary hover:text-primary active:scale-[0.98]"
-            >
-              Ver horários
-            </a>
-          </div>
+            <div className="mt-10 flex flex-wrap justify-center gap-4 md:justify-start">
+              <Magnetic strength={0.2} maxPx={11}>
+                <a
+                  href="#localizacao"
+                  className="group inline-flex items-center gap-2 rounded-sm bg-primary px-7 py-4 font-bold uppercase tracking-wider text-primary-foreground shadow-(--shadow-glow) transition duration-200 animate-pulse-glow hover:opacity-90 active:scale-[0.98]"
+                >
+                  Comece agora <ArrowRight className="h-4 w-4 transition duration-200 group-hover:translate-x-1" />
+                </a>
+              </Magnetic>
+              <Magnetic strength={0.2} maxPx={11}>
+                <a
+                  href="#horarios"
+                  className="inline-flex items-center gap-2 rounded-sm border border-border bg-background/50 px-7 py-4 font-bold uppercase tracking-wider text-foreground backdrop-blur transition duration-200 hover:border-primary hover:text-primary active:scale-[0.98]"
+                >
+                  Ver horários
+                </a>
+              </Magnetic>
+            </div>
 
-          <div className="mx-auto mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-border pt-8 max-md:justify-items-center md:mx-0 md:justify-items-stretch">
-            <Reveal delayMs={0}>
-              <Stat value="1500+" label="Alunos" />
-            </Reveal>
-            <Reveal delayMs={100}>
-              <Stat value="24/7" label="Suporte" />
-            </Reveal>
-            <Reveal delayMs={200}>
-              <Stat value="100%" label="Resultado" />
-            </Reveal>
+            <div className="mx-auto mt-14 grid max-w-md grid-cols-3 gap-6 border-t border-border pt-8 max-md:justify-items-center md:mx-0 md:justify-items-stretch">
+              <Reveal delayMs={0}>
+                <HeroAnimatedStat value="1500+" label="Alunos" />
+              </Reveal>
+              <Reveal delayMs={140}>
+                <HeroAnimatedStat value="24/7" label="Suporte" />
+              </Reveal>
+              <Reveal delayMs={280}>
+                <HeroAnimatedStat value="100%" label="Resultado" />
+              </Reveal>
+            </div>
           </div>
         </div>
       </div>
     </section>
-  );
-}
-
-function Stat({ value, label }: { value: string; label: string }) {
-  return (
-    <div role="group" aria-label={`${label}: ${value}`} className="text-center md:text-left">
-      <div className="font-display text-3xl text-primary" aria-hidden>
-        {value}
-      </div>
-      <div className="mt-1 text-xs uppercase tracking-widest text-muted-foreground" aria-hidden>
-        {label}
-      </div>
-    </div>
   );
 }
 
@@ -241,7 +308,7 @@ function Sobre() {
         </Reveal>
         <div className="grid gap-6 md:grid-cols-3">
           {items.map(({ icon: Icon, title, desc }, i) => (
-            <Reveal key={title} delayMs={i * 90}>
+            <Reveal key={title} delayMs={i * 145}>
             <div className="group relative overflow-hidden rounded-md border border-border bg-card p-8 text-center transition hover:border-primary md:text-left">
               <div className="absolute -right-8 -top-8 h-32 w-32 rounded-full bg-primary/0 blur-3xl transition group-hover:bg-primary/30" />
               <Icon className="mx-auto h-10 w-10 text-primary md:mx-0" strokeWidth={1.8} />
@@ -296,7 +363,7 @@ function Estrutura() {
         </Reveal>
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
           {items.map((it, i) => (
-            <Reveal key={it.title} delayMs={Math.min(i, 7) * 50}>
+            <Reveal key={it.title} delayMs={i * 78}>
               <EstruturaCard {...it} />
             </Reveal>
           ))}
@@ -499,7 +566,7 @@ function HorariosImpl() {
               const dentro =
                 !d.fechado && isToday && diaCliente !== null ? estaDentroDasFaixas(d.faixas, agora) : true;
               return (
-                <div key={d.short} className="stagger-item" style={{ transitionDelay: `${idx * 70}ms` }}>
+                <div key={d.short} className="stagger-item" style={{ transitionDelay: `${idx * 105}ms` }}>
                   <HorarioLinhaSemana
                     short={d.short}
                     fechado={d.fechado}
@@ -536,20 +603,24 @@ function Localizacao() {
               </InfoRow>
             </div>
             <div className="mt-10 flex flex-wrap justify-center gap-4 lg:justify-start">
-              <a
-                href="https://maps.google.com/?q=Nero+Veiga+Pires+379+Camaquã+RS"
-                target="_blank"
-                rel="noopener"
-                className="inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 font-bold uppercase tracking-wider text-primary-foreground transition duration-200 hover:opacity-90 active:scale-[0.98]"
-              >
-                <MapPin className="h-4 w-4" /> Como chegar
-              </a>
-              <a
-                href="#"
-                className="inline-flex items-center gap-2 rounded-sm border border-border bg-card px-6 py-3 font-bold uppercase tracking-wider transition duration-200 hover:border-primary hover:text-primary active:scale-[0.98]"
-              >
-                <Instagram className="h-4 w-4" /> Instagram
-              </a>
+              <Magnetic strength={0.2} maxPx={11}>
+                <a
+                  href="https://maps.google.com/?q=Nero+Veiga+Pires+379+Camaquã+RS"
+                  target="_blank"
+                  rel="noopener"
+                  className="inline-flex items-center gap-2 rounded-sm bg-primary px-6 py-3 font-bold uppercase tracking-wider text-primary-foreground transition duration-200 hover:opacity-90 active:scale-[0.98]"
+                >
+                  <MapPin className="h-4 w-4" /> Como chegar
+                </a>
+              </Magnetic>
+              <Magnetic strength={0.2} maxPx={11}>
+                <a
+                  href="#"
+                  className="inline-flex items-center gap-2 rounded-sm border border-border bg-card px-6 py-3 font-bold uppercase tracking-wider transition duration-200 hover:border-primary hover:text-primary active:scale-[0.98]"
+                >
+                  <Instagram className="h-4 w-4" /> Instagram
+                </a>
+              </Magnetic>
             </div>
           </div>
         </Reveal>
@@ -593,12 +664,14 @@ function CTA() {
         <p className="mx-auto mt-6 max-w-xl text-muted-foreground">
           Sua melhor versão começa com o primeiro treino. Te esperamos na Fort Fitness Camaquã.
         </p>
-        <a
-          href="#localizacao"
-          className="mt-10 inline-flex items-center gap-2 rounded-sm bg-primary px-8 py-4 font-bold uppercase tracking-wider text-primary-foreground shadow-(--shadow-glow) transition duration-200 hover:opacity-90 active:scale-[0.98]"
-        >
-          Quero começar <ArrowRight className="h-4 w-4" />
-        </a>
+        <Magnetic strength={0.2} maxPx={12} className="mt-10 inline-flex justify-center">
+          <a
+            href="#localizacao"
+            className="inline-flex items-center gap-2 rounded-sm bg-primary px-8 py-4 font-bold uppercase tracking-wider text-primary-foreground shadow-(--shadow-glow) transition duration-200 hover:opacity-90 active:scale-[0.98]"
+          >
+            Quero começar <ArrowRight className="h-4 w-4" />
+          </a>
+        </Magnetic>
       </Reveal>
     </section>
   );
@@ -660,12 +733,14 @@ function Footer() {
             <p className="mx-auto mt-5 max-w-sm text-sm leading-relaxed text-muted-foreground sm:mx-0">
               Academia em Camaquã focada em resultados, saúde e autoestima. Musculação, funcional e equipe pronta para te acompanhar.
             </p>
-            <a
-              href="#localizacao"
-              className="mt-6 inline-flex max-sm:w-full max-sm:justify-center items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary transition hover:opacity-90"
-            >
-              Matricule-se <ArrowRight className="h-3.5 w-3.5" />
-            </a>
+            <Magnetic strength={0.18} maxPx={10} className="mt-6 max-sm:flex max-sm:w-full max-sm:justify-center">
+              <a
+                href="#localizacao"
+                className="inline-flex max-sm:w-full max-sm:justify-center items-center gap-2 text-xs font-bold uppercase tracking-wider text-primary transition hover:opacity-90"
+              >
+                Matricule-se <ArrowRight className="h-3.5 w-3.5" />
+              </a>
+            </Magnetic>
           </div>
 
           <div className="lg:col-span-2">
@@ -827,6 +902,8 @@ function CustomCursor() {
 }
 
 function Home() {
+  useAnchorSectionFlash();
+
   return (
     <div className="dark min-h-screen bg-background bg-[radial-gradient(ellipse_100%_60%_at_50%_-30%,oklch(0.82_0.2_142/0.06),transparent_55%)] text-foreground">
       <a
