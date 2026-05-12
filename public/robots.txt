@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Após definir o domínio em produção, adicione (uma linha):
+# Sitemap: https://SEU-DOMINIO/sitemap.xml

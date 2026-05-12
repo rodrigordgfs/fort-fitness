@@ -276,7 +276,7 @@
   border-color: oklch(0.82 0.27 142 / 0.12);
 }
 
-/* Mapa da academia (Leaflet) — zinc / preto + verde da marca */
+/* Mapa da academia (Leaflet) — tema escuro suavizado + verde da marca */
 .fort-gym-marker {
   background: transparent !important;
   border: none !important;
@@ -296,7 +296,12 @@
 
 .leaflet-container {
   font-family: var(--font-sans);
-  background: oklch(0.08 0 0) !important;
+  /* Tom próximo ao dark_all levemente elevado (enquanto carrega) */
+  background: oklch(0.2 0.02 142) !important;
+}
+
+.dark .leaflet-container {
+  background: oklch(0.19 0.018 142) !important;
 }
 
 .fort-gym-popup .fort-gym-popup-title {
@@ -334,8 +339,9 @@
   opacity: 0.92;
 }
 
-.leaflet-container .leaflet-tile-pane {
-  filter: saturate(0.92) contrast(1.05);
+.fort-gym-leaflet .leaflet-tile-pane {
+  /* dark_all original é pesado; isto mantém escuro mas com ruas/água mais legíveis */
+  filter: brightness(1.22) saturate(0.88) contrast(0.94);
 }
 
 .leaflet-container .leaflet-bar a {

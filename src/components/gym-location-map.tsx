@@ -38,6 +38,7 @@ export function GymLocationMap({ className }: GymLocationMapProps) {
 
       mapRef.current = map;
 
+      /* Escuro (Carto dark_all), levemente clareado via CSS — meio-termo entre “muito escuro” e mapa claro */
       L.tileLayer("https://{s}.basemaps.cartocdn.com/dark_all/{z}/{x}/{y}{r}.png", {
         attribution:
           '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> · <a href="https://carto.com/attributions">CARTO</a>',
@@ -93,7 +94,7 @@ export function GymLocationMap({ className }: GymLocationMapProps) {
       ref={containerRef}
       role="region"
       aria-label="Mapa mostrando a localização da Fort Fitness em Camaquã, Rio Grande do Sul"
-      className={cn("fort-gym-leaflet z-0 min-h-[280px] w-full bg-zinc-950", className)}
+      className={cn("fort-gym-leaflet z-0 min-h-[280px] w-full bg-zinc-900", className)}
     />
   );
 }

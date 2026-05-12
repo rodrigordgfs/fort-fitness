@@ -3,6 +3,7 @@ import { createFileRoute } from "@tanstack/react-router";
 import { Dumbbell, Clock, MapPin, Phone, Instagram, Heart, Flame, Trophy, ArrowRight, Activity, Users, ShowerHead, Music2, ClipboardCheck, Wifi, Mail, ExternalLink, Menu } from "lucide-react";
 import heroImg from "@/assets/hero-gym.jpg";
 import logoImg from "@/assets/logo.png";
+import { buildHomeHeadLinks, buildHomeHeadMeta } from "@/seo/site-config";
 import { GymLocationMap } from "@/components/gym-location-map";
 import { Sheet, SheetClose, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { HeroAnimatedStat } from "@/components/hero-animated-stat";
@@ -13,17 +14,8 @@ import { cn } from "@/lib/utils";
 
 export const Route = createFileRoute("/")({
   head: () => ({
-    meta: [
-      { title: "Fort Fitness Camaquã — Academia | Evolua com a gente" },
-      { name: "description", content: "Fort Fitness Camaquã: musculação, treino funcional e mais. Não é só estética, é autoestima e saúde. Bairro Pires, Camaquã - RS." },
-      { property: "og:title", content: "Fort Fitness Camaquã" },
-      { property: "og:description", content: "Vem evoluir com a gente. Academia em Camaquã - RS." },
-    ],
-    links: [
-      { rel: "preconnect", href: "https://fonts.googleapis.com" },
-      { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" },
-    ],
+    meta: buildHomeHeadMeta(heroImg, logoImg),
+    links: buildHomeHeadLinks(heroImg),
   }),
   component: Home,
 });
@@ -419,13 +411,13 @@ const HORARIOS_SEMANA: { short: string; jsDay: number; fechado?: boolean; faixas
 
 function HorarioResumoCard({ relogioVerde, rotulo, horarios }: { relogioVerde: boolean; rotulo: string; horarios: string }) {
   return (
-    <div className="flex flex-col items-center gap-4 rounded-xl border border-border/70 bg-[oklch(0.11_0_0)] p-4 text-center sm:flex-row sm:items-start sm:p-5 sm:text-left">
+    <div className="flex flex-row items-center gap-3 rounded-xl border border-border/70 bg-[oklch(0.11_0_0)] p-4 text-left sm:gap-4 sm:p-5">
       <div className="grid h-11 w-11 shrink-0 place-items-center rounded-lg bg-muted/40">
         <Clock className={`h-5 w-5 ${relogioVerde ? "text-primary" : "text-foreground"}`} strokeWidth={2} />
       </div>
-      <div className="min-w-0">
+      <div className="min-w-0 flex-1">
         <div className="text-xs font-semibold uppercase tracking-wider text-muted-foreground">{rotulo}</div>
-        <p className="mt-1 font-display text-base font-semibold leading-snug tracking-wide text-foreground sm:text-lg">
+        <p className="mt-1 font-display text-[0.9375rem] font-semibold leading-snug tracking-wide text-foreground sm:text-lg">
           {horarios}
         </p>
       </div>
@@ -453,7 +445,7 @@ function HorarioLinhaSemana({
 
   return (
     <div
-      className={`flex flex-col items-center gap-3 rounded-md border px-3 py-3 text-center sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 sm:px-4 sm:py-3.5 sm:text-left ${
+      className={`grid max-sm:grid-cols-[minmax(0,2.75rem)_minmax(0,1fr)_auto] max-sm:items-stretch max-sm:gap-x-3 max-sm:gap-y-0 max-sm:rounded-xl max-sm:border max-sm:px-3.5 max-sm:py-3.5 max-sm:text-left sm:flex sm:flex-row sm:flex-wrap sm:items-center sm:gap-4 sm:rounded-md sm:border sm:px-4 sm:py-3.5 sm:text-left ${
         hojeForaDoHorario
           ? "border-amber-400 bg-card shadow-[0_0_0_1px_rgb(250_204_21/0.9)]"
           : hojeEmFuncionamento
@@ -461,9 +453,9 @@ function HorarioLinhaSemana({
             : "border-border bg-card"
       }`}
     >
-      <div className="flex w-14 shrink-0 flex-col items-center gap-1 sm:w-16 sm:items-start">
+      <div className="flex max-sm:min-h-0 max-sm:flex-col max-sm:items-start max-sm:justify-center max-sm:gap-1 sm:w-16 sm:shrink-0 sm:flex-col sm:gap-1">
         <span
-          className={`font-display text-sm font-bold tracking-wide sm:text-base ${
+          className={`font-display text-[0.8125rem] font-bold leading-none tracking-wide sm:text-base ${
             fechado && !hoje
               ? "text-muted-foreground/60"
               : hojeForaDoHorario
@@ -477,7 +469,7 @@ function HorarioLinhaSemana({
         </span>
         {hoje ? (
           <span
-            className={`w-fit rounded px-1.5 py-0.5 text-center text-[10px] font-bold uppercase leading-none ${
+            className={`rounded px-1.5 py-0.5 text-center text-[10px] font-bold uppercase leading-none max-sm:mt-0.5 ${
               hojeEmFuncionamento
                 ? "bg-primary text-primary-foreground"
                 : "bg-amber-400 text-black"
@@ -487,14 +479,16 @@ function HorarioLinhaSemana({
           </span>
         ) : null}
       </div>
-      <div className="flex min-w-0 w-full flex-1 flex-wrap items-center justify-center gap-2 sm:w-auto sm:justify-start sm:gap-2.5">
+      <div className="flex min-w-0 flex-col justify-center gap-2 sm:flex-1 sm:flex-row sm:flex-wrap sm:items-center sm:gap-2.5">
         {fechado ? (
-          <span className="rounded-lg bg-muted/35 px-3 py-1.5 text-sm text-muted-foreground">Fechado</span>
+          <span className="max-sm:w-full max-sm:rounded-lg max-sm:border max-sm:border-border/60 max-sm:bg-muted/25 max-sm:px-3 max-sm:py-2.5 max-sm:text-center max-sm:text-sm text-muted-foreground sm:w-auto sm:rounded-lg sm:px-3 sm:py-1.5">
+            Fechado
+          </span>
         ) : (
           faixas.map((f) => (
             <span
               key={f}
-              className={`rounded-lg px-3 py-1.5 text-sm font-medium tabular-nums ${
+              className={`max-sm:block max-sm:w-full max-sm:rounded-lg max-sm:px-3 max-sm:py-2.5 max-sm:text-center max-sm:text-[0.9375rem] max-sm:font-semibold max-sm:tabular-nums sm:inline-flex sm:rounded-lg sm:px-3 sm:py-1.5 sm:text-sm sm:font-medium ${
                 hojeForaDoHorario
                   ? "bg-amber-400/15 text-amber-300"
                   : hojeEmFuncionamento
@@ -508,7 +502,7 @@ function HorarioLinhaSemana({
         )}
       </div>
       <span
-        className={`h-2 w-2 shrink-0 rounded-full sm:ml-auto ${
+        className={`h-2.5 w-2.5 shrink-0 self-center rounded-full sm:ml-auto sm:h-2 sm:w-2 ${
           fechado
             ? "bg-muted-foreground/50"
             : hojeForaDoHorario
@@ -560,7 +554,7 @@ function HorariosImpl() {
           </div>
         </Reveal>
         <Reveal className="reveal-from-left mx-auto w-full max-w-lg lg:mx-0 lg:max-w-none" delayMs={80}>
-          <div className="flex flex-col gap-2.5 sm:gap-3">
+          <div className="flex flex-col gap-3 max-sm:rounded-2xl max-sm:border max-sm:border-border/60 max-sm:bg-card/40 max-sm:p-2">
             {HORARIOS_SEMANA.map((d, idx) => {
               const isToday = diaCliente !== null && diaCliente === d.jsDay;
               const dentro =
@@ -625,7 +619,7 @@ function Localizacao() {
           </div>
         </Reveal>
         <Reveal className="reveal-from-left order-1 lg:order-2" delayMs={90}>
-        <div className="relative aspect-4/5 overflow-hidden rounded-md border border-primary/25 bg-zinc-950 shadow-[0_0_48px_oklch(0.82_0.27_142/0.1)] lg:aspect-auto lg:h-[600px]">
+        <div className="relative aspect-4/5 overflow-hidden rounded-md border border-primary/25 bg-zinc-900 shadow-[0_0_48px_oklch(0.82_0.27_142/0.1)] lg:aspect-auto lg:h-[600px]">
           <GymLocationMap className="absolute inset-0 h-full min-h-0" />
           <div className="pointer-events-none absolute inset-x-0 bottom-0 h-28 bg-linear-to-t from-background via-background/40 to-transparent" />
           <div className="pointer-events-none absolute bottom-4 left-4 right-4 rounded-md border border-primary/30 bg-background/90 px-4 py-3 text-center backdrop-blur-sm sm:text-left">

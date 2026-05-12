@@ -11,6 +11,7 @@ import { Analytics } from "@vercel/analytics/react";
 
 import appCss from "../styles.css?url";
 import faviconUrl from "@/assets/logo.png";
+import { ROOT_FALLBACK_DESCRIPTION, ROOT_FALLBACK_TITLE, getPublicOrigin } from "@/seo/site-config";
 
 function NotFoundComponent() {
   return (
@@ -67,33 +68,35 @@ function ErrorComponent({ error, reset }: { error: Error; reset: () => void }) {
 }
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
-  head: () => ({
-    meta: [
+  head: () => {
+    const origin = getPublicOrigin();
+    const meta = [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Fort Fitness Camaquã — Academia" },
-      {
-        name: "description",
-        content: "Fort Fitness Camaquã: musculação, treino funcional e mais. Bairro Pires, Camaquã - RS.",
-      },
+      { title: ROOT_FALLBACK_TITLE },
+      { name: "description", content: ROOT_FALLBACK_DESCRIPTION },
       { name: "author", content: "Fort Fitness" },
-      { property: "og:title", content: "Fort Fitness Camaquã" },
-      {
-        property: "og:description",
-        content: "Vem evoluir com a gente. Academia em Camaquã - RS.",
-      },
+      { name: "referrer", content: "strict-origin-when-cross-origin" },
       { property: "og:type", content: "website" },
+      { property: "og:locale", content: "pt_BR" },
+      { property: "og:title", content: ROOT_FALLBACK_TITLE },
+      { property: "og:description", content: ROOT_FALLBACK_DESCRIPTION },
       { name: "twitter:card", content: "summary" },
-    ],
-    links: [
-      {
-        rel: "stylesheet",
-        href: appCss,
-      },
-      { rel: "icon", href: faviconUrl, type: "image/png" },
-      { rel: "apple-touch-icon", href: faviconUrl },
-    ],
-  }),
+      { name: "twitter:title", content: ROOT_FALLBACK_TITLE },
+      { name: "twitter:description", content: ROOT_FALLBACK_DESCRIPTION },
+    ] as Array<Record<string, unknown>>;
+    if (origin) {
+      meta.push({ property: "og:url", content: `${origin}/` });
+    }
+    return {
+      meta,
+      links: [
+        { rel: "stylesheet", href: appCss },
+        { rel: "icon", href: faviconUrl, type: "image/png" },
+        { rel: "apple-touch-icon", href: faviconUrl },
+      ],
+    };
+  },
   shellComponent: RootShell,
   component: RootComponent,
   notFoundComponent: NotFoundComponent,
